@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>まほうつかいのくりもとちゃん | 公式サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff6eb4;
+      --purple: #9b59b6;
+      --light-purple: #d7a8f0;
+      --yellow: #ffe066;
+      --white: #fff;
+      --dark: #2d1a4a;
+      --bg: #1a0a2e;
+      --card-bg: rgba(255,255,255,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== STARS BACKGROUND ===== */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(26,10,46,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 2px solid var(--pink);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--pink), var(--light-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--light-purple);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pink); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 1rem 60px;
+      background: radial-gradient(ellipse at 50% 40%, #3d1060 0%, var(--bg) 70%);
+      overflow: hidden;
+    }
+
+    .magic-circle {
+      position: absolute;
+      width: 520px; height: 520px;
+      border: 2px solid rgba(255,110,180,0.3);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotate 20s linear infinite;
+    }
+    .magic-circle::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(215,168,240,0.2);
+      border-radius: 50%;
+    }
+    .magic-circle::after {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border: 1px dashed rgba(255,224,102,0.15);
+      border-radius: 50%;
+    }
+    @keyframes rotate { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, var(--light-purple) 40%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      animation: fadeInDown 0.7s ease 0.1s both;
+    }
+    .hero-title-en {
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      color: var(--light-purple);
+      letter-spacing: 0.2em;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.7s ease 0.2s both;
+    }
+
+    .hero-character {
+      position: relative;
+      width: 260px; height: 340px;
+      margin: 2rem auto;
+      animation: floatUp 3s ease-in-out infinite;
+    }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    /* SVG character illustration */
+    .hero-character svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 0 30px rgba(255,110,180,0.5));
+    }
+
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleAnim 1.5s ease-in-out infinite;
+      font-size: 1.5rem;
+    }
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #d0b8e8;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: white;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--light-purple);
+      border: 2px solid var(--light-purple);
+    }
+    .btn-secondary:hover { background: rgba(215,168,240,0.1); }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 1.5rem;
+    }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title h2 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--pink), var(--light-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .section-title p {
+      color: var(--light-purple);
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== STORY ===== */
+    #story { background: linear-gradient(180deg, var(--bg) 0%, #1e0a38 100%); }
+    .story-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,110,180,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+    .story-box .story-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .story-box p {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: #e0ccf5;
+    }
+    .story-box p + p { margin-top: 1.2rem; }
+
+    /* ===== CHARACTERS ===== */
+    #characters { background: #1e0a38; }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+    }
+    .char-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(215,168,240,0.2);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .char-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,110,180,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .char-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(255,110,180,0.2);
+      border-color: var(--pink);
+    }
+    .char-avatar {
+      width: 110px; height: 110px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .char-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      padding: 3px;
+    }
+    .char-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .char-name-sub {
+      font-size: 0.8rem;
+      color: var(--light-purple);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .char-role {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .char-desc { font-size: 0.88rem; color: #c8b0e0; line-height: 1.7; }
+
+    /* ===== EPISODES ===== */
+    #episodes { background: linear-gradient(180deg, #1e0a38 0%, var(--bg) 100%); }
+    .ep-list { display: flex; flex-direction: column; gap: 1rem; max-width: 800px; margin: 0 auto; }
+    .ep-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(215,168,240,0.15);
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .ep-card:hover { transform: translateX(6px); border-color: var(--pink); }
+    .ep-num {
+      min-width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: white;
+      flex-direction: column;
+    }
+    .ep-num span { font-size: 1.1rem; line-height: 1; }
+    .ep-info { flex: 1; }
+    .ep-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+    .ep-sub { font-size: 0.82rem; color: var(--light-purple); }
+    .ep-status {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ep-status.on-air { background: rgba(255,110,180,0.2); color: var(--pink); border: 1px solid var(--pink); }
+    .ep-status.coming { background: rgba(155,89,182,0.15); color: var(--light-purple); border: 1px solid var(--light-purple); }
+
+    /* ===== NEWS ===== */
+    #news { background: var(--bg); }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(215,168,240,0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .news-card:hover { transform: translateY(-4px); border-color: var(--pink); }
+    .news-date {
+      font-size: 0.8rem;
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .news-cat {
+      display: inline-block;
+      background: rgba(255,110,180,0.15);
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .news-title { font-size: 0.95rem; font-weight: 700; line-height: 1.6; color: #e8d8f8; }
+
+    /* ===== STAFF ===== */
+    #staff { background: linear-gradient(180deg, var(--bg) 0%, #1e0a38 50%, var(--bg) 100%); }
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .staff-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(215,168,240,0.15);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+    .staff-role { font-size: 0.75rem; color: var(--light-purple); margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+    .staff-name { font-size: 1rem; font-weight: 700; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d0520;
+      border-top: 1px solid rgba(255,110,180,0.2);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--pink), var(--light-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: var(--light-purple); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-copy { color: #6b5080; font-size: 0.8rem; }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-character { width: 200px; height: 260px; }
+      .story-box { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">✨ まほうつかいのくりもとちゃん</a>
+    <ul class="nav-links">
+      <li><a href="#story">ストーリー</a></li>
+      <li><a href="#characters">キャラクター</a></li>
+      <li><a href="#episodes">エピソード</a></li>
+      <li><a href="#news">ニュース</a></li>
+      <li><a href="#staff">スタッフ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="magic-circle"></div>
+
+  <span class="sparkle" style="top:20%;left:15%;animation-delay:0s">⭐</span>
+  <span class="sparkle" style="top:30%;right:12%;animation-delay:0.5s">✨</span>
+  <span class="sparkle" style="top:65%;left:8%;animation-delay:1s">💫</span>
+  <span class="sparkle" style="top:70%;right:18%;animation-delay:1.5s">⭐</span>
+  <span class="sparkle" style="top:15%;right:25%;animation-delay:0.8s">✨</span>
+  <span class="sparkle" style="top:80%;left:30%;animation-delay:0.3s">💫</span>
+
+  <div class="hero-badge">TVアニメ 好評放送中！</div>
+
+  <h1 class="hero-title">まほうつかいの<br>くりもとちゃん</h1>
+  <p class="hero-title-en">Mahoutsukai no Kurimoto-chan</p>
+
+  <div class="hero-character">
+    <svg viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shadow -->
+      <ellipse cx="130" cy="325" rx="55" ry="10" fill="rgba(0,0,0,0.3)"/>
+      <!-- Dress/body -->
+      <path d="M80 180 Q130 160 180 180 L195 310 Q130 330 65 310 Z" fill="#d966b0"/>
+      <path d="M80 180 Q130 155 180 180 L195 310 Q130 295 65 310 Z" fill="#e87cc8"/>
+      <!-- Skirt overlay -->
+      <path d="M65 245 Q130 230 195 245 L205 310 Q130 330 55 310 Z" fill="#c44fa0"/>
+      <!-- White collar -->
+      <path d="M100 182 L130 205 L160 182 Q130 175 100 182Z" fill="white" opacity="0.9"/>
+      <!-- Bow at chest -->
+      <path d="M115 200 Q130 192 145 200 Q130 210 115 200Z" fill="#ff4488"/>
+      <circle cx="130" cy="200" r="5" fill="#ff6699"/>
+      <!-- Arms -->
+      <path d="M80 190 Q55 220 50 250" stroke="#f5c4e0" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <path d="M180 190 Q205 220 215 245" stroke="#f5c4e0" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <!-- Hands -->
+      <circle cx="50" cy="255" r="11" fill="#f5c4e0"/>
+      <!-- Magic wand -->
+      <line x1="215" y1="248" x2="248" y2="195" stroke="#d4a800" stroke-width="5" stroke-linecap="round"/>
+      <!-- Wand star -->
+      <polygon points="248,185 251,195 261,195 253,201 256,211 248,205 240,211 243,201 235,195 245,195" fill="#ffe066"/>
+      <!-- Magic sparkles from wand -->
+      <circle cx="265" cy="178" r="4" fill="#ffe066" opacity="0.8"/>
+      <circle cx="255" cy="168" r="3" fill="#ff6eb4" opacity="0.7"/>
+      <circle cx="272" cy="190" r="2" fill="#d7a8f0" opacity="0.9"/>
+      <!-- Neck -->
+      <rect x="118" y="162" width="24" height="22" rx="8" fill="#f5c4e0"/>
+      <!-- Head -->
+      <ellipse cx="130" cy="138" rx="46" ry="48" fill="#f5c4e0"/>
+      <!-- Hair base -->
+      <path d="M84 125 Q85 78 130 70 Q175 78 176 125" fill="#4a1a8c"/>
+      <!-- Hair sides -->
+      <path d="M84 125 Q72 145 78 175 Q88 160 95 145 Z" fill="#4a1a8c"/>
+      <path d="M176 125 Q188 145 182 175 Q172 160 165 145 Z" fill="#4a1a8c"/>
+      <!-- Hair front highlight -->
+      <path d="M104 82 Q115 76 130 74 Q120 90 104 82Z" fill="#7a3adc" opacity="0.6"/>
+      <!-- Side drills/pigtails -->
+      <path d="M82 130 Q60 150 65 180 Q75 165 85 148 Z" fill="#4a1a8c"/>
+      <path d="M178 130 Q200 150 195 180 Q185 165 175 148 Z" fill="#4a1a8c"/>
+      <!-- Hair ribbons -->
+      <path d="M72 140 Q65 135 60 138 Q65 143 72 140Z" fill="#ff6eb4"/>
+      <path d="M188 140 Q195 135 200 138 Q195 143 188 140Z" fill="#ff6eb4"/>
+      <!-- Eyes -->
+      <!-- Left eye -->
+      <ellipse cx="112" cy="140" rx="11" ry="13" fill="white"/>
+      <ellipse cx="112" cy="142" rx="8" ry="10" fill="#7a3adc"/>
+      <ellipse cx="112" cy="143" rx="5" ry="6" fill="#4a1a8c"/>
+      <circle cx="115" cy="139" r="3" fill="white"/>
+      <circle cx="109" cy="141" r="1.5" fill="white" opacity="0.7"/>
+      <!-- Right eye -->
+      <ellipse cx="148" cy="140" rx="11" ry="13" fill="white"/>
+      <ellipse cx="148" cy="142" rx="8" ry="10" fill="#7a3adc"/>
+      <ellipse cx="148" cy="143" rx="5" ry="6" fill="#4a1a8c"/>
+      <circle cx="151" cy="139" r="3" fill="white"/>
+      <circle cx="145" cy="141" r="1.5" fill="white" opacity="0.7"/>
+      <!-- Eyelashes -->
+      <path d="M101 133 Q108 128 114 130" stroke="#2a0a5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M137 130 Q143 128 150 133" stroke="#2a0a5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Nose -->
+      <ellipse cx="130" cy="156" rx="3" ry="2" fill="#e8a0c0" opacity="0.6"/>
+      <!-- Mouth -->
+      <path d="M118 165 Q130 173 142 165" stroke="#d46095" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Cheeks -->
+      <ellipse cx="100" cy="155" rx="10" ry="7" fill="#ffaacc" opacity="0.45"/>
+      <ellipse cx="160" cy="155" rx="10" ry="7" fill="#ffaacc" opacity="0.45"/>
+      <!-- Magical hat -->
+      <path d="M90 105 L130 40 L170 105 Z" fill="#5a0aac"/>
+      <path d="M90 105 L170 105 Q170 112 130 112 Q90 112 90 105Z" fill="#7a2acc"/>
+      <!-- Hat ribbon -->
+      <rect x="118" y="100" width="24" height="8" rx="2" fill="#ff6eb4"/>
+      <!-- Hat star decoration -->
+      <polygon points="130,50 133,60 143,60 135,66 138,76 130,70 122,76 125,66 117,60 127,60" fill="#ffe066" opacity="0.9"/>
+      <!-- Shoes -->
+      <ellipse cx="100" cy="312" rx="22" ry="10" fill="#c44fa0"/>
+      <ellipse cx="160" cy="312" rx="22" ry="10" fill="#c44fa0"/>
+      <!-- Stockings -->
+      <rect x="84" y="268" width="20" height="46" rx="6" fill="white" opacity="0.9"/>
+      <rect x="156" y="268" width="20" height="46" rx="6" fill="white" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <p class="hero-desc">
+    普通の中学生・くりもと あかねは、ある日突然<br>
+    不思議な魔法の力に目覚めた！<br>
+    仲間たちと共に、夢と魔法があふれる世界へ飛び込もう！
+  </p>
+  <div class="hero-buttons">
+    <a href="#story" class="btn btn-primary">✨ ストーリーを見る</a>
+    <a href="#episodes" class="btn btn-secondary">📺 エピソード一覧</a>
+  </div>
+</section>
+
+<!-- Story -->
+<section id="story">
+  <div class="section-inner">
+    <div class="section-title reveal">
+      <h2>ストーリー</h2>
+      <p>STORY</p>
+      <div class="divider"></div>
+    </div>
+    <div class="story-box reveal">
+      <div class="story-icon">📖✨</div>
+      <p>
+        平凡な日々を送る中学2年生の<strong style="color:#ff9ddb">くりもと あかね</strong>は、
+        ある満月の夜、古い図書館の地下で不思議な魔法書「スペルブック・ローズ」を見つける。
+      </p>
+      <p>
+        その本に秘められた魔法の力が宿り、あかねは「まほうつかい」に変身することに！
+        幼なじみの<strong style="color:#a0d8ff">みずき</strong>、頼れる先輩<strong style="color:#ffd700">さくら先輩</strong>と共に、
+        謎の闇の魔法使いに立ち向かいながら、失われた「光の魔法石」を集める旅に出る。
+      </p>
+      <p>
+        夢と友情と、ちょっぴり切ない恋――<br>
+        魔法少女の物語、いま始まる！
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Characters -->
+<section id="characters">
+  <div class="section-inner">
+    <div class="section-title reveal">
+      <h2>キャラクター</h2>
+      <p>CHARACTERS</p>
+      <div class="divider"></div>
+    </div>
+    <div class="char-grid">
+
+      <div class="char-card reveal">
+        <div class="char-avatar" style="background: linear-gradient(135deg, #ffb3d9, #e040a0);">🪄</div>
+        <div class="char-name">くりもと あかね</div>
+        <div class="char-name-sub">Kurimoto Akane</div>
+        <span class="char-role" style="background:rgba(255,110,180,0.15);color:var(--pink);border:1px solid var(--pink)">主人公 / ピンク魔法使い</span>
+        <p class="char-desc">元気いっぱいの中学2年生。ちょっとドジだけど、仲間のためなら誰より頑張れる。魔法の力は「薔薇の魔法」。好きなものはいちごミルクとマンガ。</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-avatar" style="background: linear-gradient(135deg, #b3d9ff, #4080e0);">💧</div>
+        <div class="char-name">はなまち みずき</div>
+        <div class="char-name-sub">Hanamachi Mizuki</div>
+        <span class="char-role" style="background:rgba(64,128,224,0.15);color:#80b8ff;border:1px solid #80b8ff">幼なじみ / ブルー魔法使い</span>
+        <p class="char-desc">あかねの幼なじみ。クールで優秀な優等生。本当は心配性で、あかねのことをいつも陰でフォローしている。魔法の力は「水の魔法」。</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-avatar" style="background: linear-gradient(135deg, #ffd966, #e0a000);">⭐</div>
+        <div class="char-name">とがわ さくら</div>
+        <div class="char-name-sub">Togawa Sakura</div>
+        <span class="char-role" style="background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid #ffd700">先輩 / ゴールド魔法使い</span>
+        <p class="char-desc">3年生の先輩。圧倒的な実力を持つ頼れるリーダー。一見クールだが、後輩への愛情は誰より深い。魔法の力は「星の魔法」。</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-avatar" style="background: linear-gradient(135deg, #d9b3ff, #8040cc);">🌙</div>
+        <div class="char-name">かみじょう れん</div>
+        <div class="char-name-sub">Kamijou Ren</div>
+        <span class="char-role" style="background:rgba(155,89,182,0.15);color:var(--light-purple);border:1px solid var(--light-purple)">謎の転校生 / 月の魔法使い</span>
+        <p class="char-desc">ある日突然転校してきた謎の少年。敵なのか味方なのか……冷静な態度の裏に、複雑な過去が隠されている。魔法の力は「月の魔法」。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Episodes -->
+<section id="episodes">
+  <div class="section-inner">
+    <div class="section-title reveal">
+      <h2>エピソード</h2>
+      <p>EPISODES</p>
+      <div class="divider"></div>
+    </div>
+    <div class="ep-list">
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>1</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">夢みる魔法少女、誕生！</div>
+          <div class="ep-sub">普通の女の子・あかねが魔法書と出会い、新たな運命が始まる</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>2</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">親友との再会、そして変身！</div>
+          <div class="ep-sub">みずきも魔法使いに！ふたりの絆が光の魔法石を輝かせる</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>3</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">さくら先輩の秘密</div>
+          <div class="ep-sub">最強の先輩が仲間に！三人そろって魔法バトル開始！</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>4</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">謎の転校生、れん参上</div>
+          <div class="ep-sub">敵か、味方か？謎に満ちた少年がクラスに現れた</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>5</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">魔法石争奪！図書館の決戦</div>
+          <div class="ep-sub">3つ目の魔法石をめぐり、闇の魔法使いと激突！</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>6</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">あかねの初デート？！ドキドキ☆魔法の休日</div>
+          <div class="ep-sub">魔法から離れてのほっこり日常回。でも何かが起きそうで…</div>
+        </div>
+        <span class="ep-status on-air">放送済</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>7</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">揺れる心、光と闇のあいだで</div>
+          <div class="ep-sub">れんの正体に迫る。仲間たちの絆に試練が訪れる…</div>
+        </div>
+        <span class="ep-status coming">近日放送</span>
+      </div>
+
+      <div class="ep-card reveal">
+        <div class="ep-num">第<span>8</span>話</div>
+        <div class="ep-info">
+          <div class="ep-title">（タイトル未発表）</div>
+          <div class="ep-sub">続報をお待ちください！</div>
+        </div>
+        <span class="ep-status coming">放送予定</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section id="news">
+  <div class="section-inner">
+    <div class="section-title reveal">
+      <h2>ニュース</h2>
+      <p>NEWS</p>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.06.15</div>
+        <span class="news-cat">INFO</span>
+        <p class="news-title">公式サイトがオープンしました！これからも応援よろしくお願いします✨</p>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.06.10</div>
+        <span class="news-cat">EVENT</span>
+        <p class="news-title">第1弾キャラクターグッズの予約受付開始！アクリルスタンド＆缶バッジセット</p>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.06.05</div>
+        <span class="news-cat">MUSIC</span>
+        <p class="news-title">主題歌「まほうのかけら」CDリリース決定！初回限定版にはドラマCD付き</p>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.05.28</div>
+        <span class="news-cat">CAST</span>
+        <p class="news-title">キャスト第2弾解禁！とがわ さくら役・みかづき 柚香さん出演決定</p>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.05.20</div>
+        <span class="news-cat">ANIME</span>
+        <p class="news-title">TVアニメ第7話あらすじ＆先行カット公開！迫りくる闇の魔法使いとの激突に注目</p>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-date">2026.05.15</div>
+        <span class="news-cat">GOODS</span>
+        <p class="news-title">コラボカフェ「まほうつかいのキッチン」の詳細メニューが解禁されました</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Staff -->
+<section id="staff">
+  <div class="section-inner">
+    <div class="section-title reveal">
+      <h2>スタッフ</h2>
+      <p>STAFF &amp; CAST</p>
+      <div class="divider"></div>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-item reveal">
+        <div class="staff-role">原作</div>
+        <div class="staff-name">くりもと プロジェクト</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">監督</div>
+        <div class="staff-name">星野 はるか</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">シリーズ構成</div>
+        <div class="staff-name">月城 あおい</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">キャラクターデザイン</div>
+        <div class="staff-name">桜井 こずえ</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">音楽</div>
+        <div class="staff-name">虹原 ゆきと</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">アニメーション制作</div>
+        <div class="staff-name">マジカルアニメーション</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">くりもと あかね 役</div>
+        <div class="staff-name">花咲 まりな</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">はなまち みずき 役</div>
+        <div class="staff-name">水瀬 こころ</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">とがわ さくら 役</div>
+        <div class="staff-name">みかづき 柚香</div>
+      </div>
+      <div class="staff-item reveal">
+        <div class="staff-role">かみじょう れん 役</div>
+        <div class="staff-name">天城 りく</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">✨ まほうつかいのくりもとちゃん</div>
+  <div class="footer-links">
+    <a href="#story">ストーリー</a>
+    <a href="#characters">キャラクター</a>
+    <a href="#episodes">エピソード</a>
+    <a href="#news">ニュース</a>
+    <a href="#staff">スタッフ</a>
+  </div>
+  <p class="footer-copy">© 2026 まほうつかいのくりもとちゃん製作委員会. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    starsEl.appendChild(star);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
